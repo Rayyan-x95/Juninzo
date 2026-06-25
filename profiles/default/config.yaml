@@ -1,0 +1,8 @@
+model: "nvidia/nemotron-3-super-120b-a12b"
+model_light: "nvidia/nemotron-3-nano-30b-a3b"
+provider: "nvidia"
+temperature: 1.0
+top_p: 0.95
+max_tokens: 16384
+enable_thinking: true
+reasoning_budget: 16384

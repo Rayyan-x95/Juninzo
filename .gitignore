@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Juninzo secrets & runtime data
+config/api_keys.json
+config/certs/
+memory/long_term.json
+uploads/
+dashboard/static/crypto-js.min.js
+
+# Logs
+*.log
+
+# Debug & one-off test scripts
+debug_output.txt
+test_*.py

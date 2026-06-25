@@ -1,0 +1,55 @@
+{
+  "entries": [
+    {
+      "key": "juninzo_purpose",
+      "value": "Juninzo is an AI assistant designed for proactive assistance",
+      "category": "system",
+      "importance": 0.9,
+      "created": "2026-06-23T12:15:06.058780",
+      "updated": "2026-06-23T12:15:06.058780",
+      "access_count": 0,
+      "source": "user"
+    },
+    {
+      "key": "system_test",
+      "value": "Juninzo system integration test successful",
+      "category": "test",
+      "importance": 0.8,
+      "created": "2026-06-23T12:16:13.323259",
+      "updated": "2026-06-23T12:16:13.323259",
+      "access_count": 0,
+      "source": "user"
+    },
+    {
+      "key": "user_preference_lighting",
+      "value": "User prefers warm white lighting in evenings",
+      "category": "preference",
+      "importance": 0.8,
+      "created": "2026-06-23T12:25:21.990212",
+      "updated": "2026-06-23T12:25:21.990212",
+      "access_count": 0,
+      "source": "user"
+    },
+    {
+      "key": "test_fact",
+      "value": "Juninzo is a personal AI assistant",
+      "category": "system",
+      "importance": 0.8,
+      "created": "2026-06-23T12:27:14.883130",
+      "updated": "2026-06-23T12:30:03.679391",
+      "access_count": 1,
+      "source": "user"
+    },
+    {
+      "key": "test_key",
+      "value": "test_value",
+      "category": "test",
+      "importance": 1.0,
+      "created": "2026-06-23T13:10:29.360349",
+      "updated": "2026-06-23T13:10:29.360349",
+      "access_count": 0,
+      "source": "user"
+    }
+  ],
+  "last_updated": "2026-06-23T19:05:00.976148"
+}

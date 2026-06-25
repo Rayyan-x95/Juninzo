@@ -1,0 +1,27 @@
+{
+  "identity": {
+    "name": {
+      "value": "Mohammed Rayyan",
+      "updated": "2026-06-22"
+    },
+    "nationality": {
+      "value": "American",
+      "updated": "2026-06-22"
+    }
+  },
+  "preferences": {
+    "favorite_drink": {
+      "value": "Chlorophyll Juice",
+      "updated": "2026-06-22"
+    }
+  },
+  "projects": {
+    "mark_xlvii": {
+      "value": "Brutalist desktop assistant evolution",
+      "updated": "2026-06-22"
+    }
+  },
+  "relationships": {},
+  "wishes": {},
+  "notes": {}
+}
