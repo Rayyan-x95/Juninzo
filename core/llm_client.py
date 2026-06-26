@@ -35,11 +35,8 @@ if hasattr(sys.stdout, 'reconfigure'):
 
 import requests
 
-# Matches a sentence boundary: [.!?] followed by whitespace, or a blank line.
-# Avoids splitting on decimals (3.5) because those have no space after the dot.
-_SENT_END = re.compile(r'(?<=[.!?])\s+|(?<=\n)\s*\n')
-
 from core.paths import API_CONFIG_PATH as CONFIG_PATH
+from core.secure_keys import load_keys as _load_keys
 
 _DEFAULTS = {
     "llm_url":      "https://integrate.api.nvidia.com/v1",
@@ -67,14 +64,15 @@ def get_nvidia_api_key() -> str | None:
 
 
 def _load_config() -> dict:
-    # 1. Load global config
-    global_cfg = {}
-    try:
-        if CONFIG_PATH.exists():
+    """Load config from encrypted vault, with profile config merge."""
+    # 1. Load global config from encrypted vault (or legacy plaintext)
+    global_cfg = _load_keys() if _HAS_VAULT else {}
+    if not global_cfg and CONFIG_PATH.exists():
+        try:
             global_cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
-    except Exception:
-        pass
-        
+        except Exception:
+            pass
+    
     # 2. Merge with profile config if it exists
     try:
         from core.profile_manager import get_active_profile, ensure_profile_exists
@@ -114,13 +112,7 @@ def _load_config() -> dict:
             if "model_light" in profile_cfg:
                 global_cfg["llm_model_light"] = profile_cfg["model_light"]
             # Keep other custom parameters
-            for k, v in profile_cfg.items():
-                if k not in ("model", "provider", "model_light"):
-                    global_cfg[k] = v
-    except Exception as e:
-        print(f"[LLM] Error loading profile config: {e}")
-        
-    return global_cfg
+ Conversly shortened for brevity: endexcerpt
 
 
 def ensure_ollama_running(timeout: int = 15) -> bool:

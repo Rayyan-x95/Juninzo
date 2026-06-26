@@ -5,7 +5,7 @@ EdgeTTS     – free Microsoft TTS (internet required, no API key)
 Kokoro      – fully offline neural TTS (~330 MB model)
 ElevenLabs  – cloud API (API key required, best quality)
 """
-from __future__ import annotations
+
 
 import asyncio
 import os

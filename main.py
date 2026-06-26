@@ -334,15 +334,15 @@ class JuninzoLive:
         print("[JUNINZO] 🎤 Mic started")
         loop = asyncio.get_running_loop()
 
-        def callback(indata, frames, time_info, status):
-            with self._speaking_lock:
-                juninzo_speaking = self._is_speaking
-            if not juninzo_speaking and not self.ui.muted and not self._phone_active:
-                data = indata.tobytes()
-                loop.call_soon_threadsafe(
-                    self.out_queue.put_nowait,
-                    {"data": data, "mime_type": "audio/pcm"}
-                )
+        def callback(indata, _frames, _time_info, status):
+                    with self._speaking_lock:
+                        juninzo_speaking = self._is_speaking
+                    if not juninzo_speaking and not self.ui.muted and not self._phone_active:
+                        data = indata.tobytes()
+                        loop.call_soon_threadsafe(
+                            self.out_queue.put_nowait,
+                            {"data": data, "mime_type": "audio/pcm"}
+                        )
 
         try:
             with sd.InputStream(

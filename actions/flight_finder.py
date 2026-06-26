@@ -140,36 +140,6 @@ def _search_flights_browser(
     raw = browser_control({"action": "get_text"})
     return (raw or ""), url
 
-    from core.llm_client import get_model_client
-    from google.genai import types
-
-    _client = get_model_client("gemini-2.5-flash")
-    prompt  = (
-        f"Extract flight options from {origin} to {destination} on {date} "
-        f"from this Google Flights page text:\n\n{raw_text[:12000]}\n\n"
-        f"Return a JSON array of up to 5 flights:\n"
-        f'[{{"airline":"...","departure":"HH:MM","arrival":"HH:MM",'
-        f'"duration":"Xh Ym","stops":0,"price":"...","currency":"USD"}}]\n'
-        f"If no flights found, return: []"
-    )
-
-    try:
-        response = _client.generate_content(
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                system_instruction=(
-                    "You are a flight data extraction expert. "
-                    "Extract flight information from raw webpage text. "
-                    "Return ONLY valid JSON — no markdown, no explanation."
-                )
-            ),
-        )
-        text     = re.sub(r"```(?:json)?", "", response.text).strip().rstrip("`").strip()
-        flights  = json.loads(text)
-        return flights if isinstance(flights, list) else []
-    except Exception as e:
-        print(f"[FlightFinder] ⚠️ Gemini parse failed: {e}")
-        return []
 
 def _format_spoken(
     flights:     list[dict],

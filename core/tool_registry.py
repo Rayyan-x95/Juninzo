@@ -5,8 +5,6 @@ Each tool is registered with its declaration (for Gemini) and a handler
 function. New tools only need to be added here — no more editing 3 places
 in main.py.
 """
-from __future__ import annotations
-
 import asyncio
 import importlib.util
 import json
